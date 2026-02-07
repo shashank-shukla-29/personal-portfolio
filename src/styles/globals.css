@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-900 text-white font-body antialiased;
+}
+
+section {
+  scroll-margin-top: 110px;
+}
+
+::selection {
+  background: rgba(74, 168, 255, 0.3);
+}
+
+.gradient-grid {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(74, 168, 255, 0.2), transparent 40%),
+    radial-gradient(circle at 92% 0%, rgba(134, 199, 255, 0.12), transparent 42%),
+    radial-gradient(circle at 18% 90%, rgba(47, 134, 215, 0.1), transparent 44%),
+    linear-gradient(180deg, rgba(8, 12, 18, 0.98), rgba(9, 14, 21, 0.98));
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(15, 21, 32, 0.95), rgba(11, 16, 25, 0.9));
+  border: 1px solid rgba(134, 199, 255, 0.12);
+  backdrop-filter: blur(18px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.neon-outline {
+  box-shadow: 0 0 0 1px rgba(134, 199, 255, 0.12), 0 0 24px rgba(74, 168, 255, 0.18);
+}
+
+.card-elevated {
+  background: linear-gradient(180deg, rgba(18, 24, 36, 0.98), rgba(12, 17, 27, 0.92));
+  border: 1px solid rgba(134, 199, 255, 0.18);
+  box-shadow: 0 32px 90px rgba(6, 10, 16, 0.65);
+}
+
+.eyebrow {
+  letter-spacing: 0.38em;
+}
+
+.section-shell {
+  @apply py-16 lg:py-24;
+}
+
+.section-title {
+  @apply font-display text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight;
+}
+
+.section-lead {
+  @apply text-white/60 text-base sm:text-lg leading-relaxed;
+}
+
+.chip {
+  @apply px-3 py-1 rounded-full text-xs font-medium bg-ink-800/80 text-white/70;
+}
+
+.btn-primary {
+  @apply px-6 py-3 rounded-full bg-neon-600 text-ink-900 font-semibold hover:bg-neon-500 transition shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-300;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-full border border-white/15 text-white/90 hover:border-neon-500/60 hover:text-neon-300 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-300;
+}
+
+.input-field {
+  @apply mt-2 w-full rounded-xl bg-ink-800/80 border border-white/10 px-4 py-3 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-500/60;
+}
+
+.section-divider {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(74, 168, 255, 0.28), rgba(255, 255, 255, 0.02));
+  height: 1px;
+}
+
+.hero-panel {
+  @apply rounded-[32px] border border-white/10 bg-ink-800/75 px-6 py-8 shadow-card;
+}
+
+.stat-card {
+  @apply rounded-2xl border border-white/10 bg-ink-800/70 p-4;
+}
+
+.accent-line {
+  @apply h-px w-16 bg-neon-500;
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.ambient-orb {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 {
+  top: -80px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(74, 168, 255, 0.42), transparent 60%);
+}
+
+.orb-2 {
+  bottom: -120px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(134, 199, 255, 0.3), transparent 60%);
+}
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(74, 168, 255, 0.2), rgba(74, 168, 255, 0.9));
+  box-shadow: 0 0 12px rgba(47, 134, 215, 0.45);
+  pointer-events: none;
+}
+
+@keyframes floaty {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
